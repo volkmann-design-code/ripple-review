@@ -29,7 +29,7 @@ jobs:
         run: |
           version=$(grep -m1 '"@biomejs/biome"' package.json | sed -E 's/.*"@biomejs\/biome": *"([^"]+)".*/\1/')
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - uses: biomejs/setup-biome@v2.7.1
+      - uses: biomejs/setup-biome@v2.8
         with:
           version: ${{ steps.biome.outputs.version }}
       # Renovate PRs skip lefthook's biome-schema check (scripts/check-biome-schema.ts)
